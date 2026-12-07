@@ -6,13 +6,14 @@ import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import { Navbar } from "@/components/common/Navbar"
 import { PageScene } from "@/components/three/PageScene"
+import { easing, duration } from "@/lib/motion"
 
 const Footer = lazy(() => import("@/components/common/Footer").then((m) => ({ default: m.Footer })))
 
 const PRINCIPLES = [
-  { num: "01", title: "Production first", desc: "Every system we ship is designed to run unattended. No hand-holding, no 'it works on my machine.'" },
-  { num: "02", title: "Auditable by default", desc: "Decisions are traceable. Outputs are explainable. You can always answer 'why did it do that?'" },
-  { num: "03", title: "Boring technology", desc: "We reach for the tool that will still be maintained in 5 years, not the one that trends this quarter." },
+  { num: "01", title: "Production first", desc: "Everything we ship is built to run without us hovering over it. If it needs babysitting, it isn't done." },
+  { num: "02", title: "Auditable by default", desc: "Every decision is traceable and every output explainable. When someone asks 'why did it do that?', there's an answer." },
+  { num: "03", title: "Boring technology", desc: "We pick tools that will still be maintained in five years, not the ones trending this quarter." },
   { num: "04", title: "Small team, deep work", desc: "No account managers. No handoffs. The people who scope your system are the people who build it." },
 ]
 
@@ -29,6 +30,13 @@ const TIMELINE = [
   { year: "2026", event: "Expanding into industrial automation and edge AI deployments." },
 ]
 
+const reveal = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: duration.slow, ease: easing.outExpo },
+}
+
 export default function AboutClient() {
   return (
     <div className="min-h-screen bg-background">
@@ -36,21 +44,25 @@ export default function AboutClient() {
       <div className="fixed inset-0 z-[1] pointer-events-none vignette" />
       <Navbar />
       <main id="main-content" className="relative z-10 pt-16">
-        <section className="px-6 sm:px-12 lg:px-20 py-24 sm:py-32">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-backdrop p-8 sm:p-10 max-w-4xl"
-          >
-            <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-accent block mb-6">
-              About
-            </span>
-            <h1 className="text-4xl sm:text-6xl font-mono font-bold leading-[0.95] tracking-tight mb-8">
-              <span className="block">We build systems</span>
-              <span className="block text-muted-foreground">that outlast their requirements.</span>
+
+        {/* Masthead */}
+        <section className="px-6 sm:px-12 lg:px-20 pt-20 sm:pt-28 pb-14 sm:pb-20">
+          <motion.div {...reveal} className="text-backdrop p-8 sm:p-12 max-w-5xl">
+            <div className="flex items-baseline justify-between gap-4 border-b border-border pb-4 mb-10 sm:mb-14">
+              <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-accent">
+                About
+              </span>
+              <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-foreground">
+                Est. 2025 — Jakarta
+              </span>
+            </div>
+
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-mono font-bold leading-[0.95] tracking-tight mb-8">
+              <span className="block">Built in Jakarta.</span>
+              <span className="block text-muted-foreground">Maintained by us.</span>
             </h1>
-            <p className="text-base sm:text-lg text-foreground/50 font-mono leading-relaxed max-w-2xl">
+
+            <p className="text-base sm:text-lg text-foreground/70 font-mono leading-relaxed max-w-xl">
               Prioritech Indonesia Optima is an engineering firm based in Jakarta.
               We design and build production-grade systems across AI, cybersecurity,
               quantitative finance, industrial automation, and enterprise software.
@@ -58,124 +70,95 @@ export default function AboutClient() {
           </motion.div>
         </section>
 
-        <section className="px-6 sm:px-12 lg:px-20 py-16 border-t border-border">
-          <div className="text-backdrop p-8 sm:p-10 max-w-4xl">
-            <motion.span
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-[10px] font-mono tracking-[0.3em] uppercase text-accent block mb-10"
-            >
-              Principles
-            </motion.span>
+        {/* Principles — statement ledger */}
+        <section className="px-6 sm:px-12 lg:px-20 pb-14 sm:pb-20">
+          <motion.div {...reveal} className="max-w-5xl">
+            <div className="flex items-end justify-between gap-6 border-b border-foreground/20 pb-3 mb-2">
+              <h2 className="text-xl sm:text-3xl font-mono font-bold tracking-tight leading-none pb-0.5">Principles</h2>
+              <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-foreground shrink-0 pb-1">Four of them</span>
+            </div>
 
-            <div className="space-y-12">
-              {PRINCIPLES.map((p, i) => (
-                <motion.div
-                  key={p.num}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex gap-6"
-                >
-                  <span className="text-[10px] font-mono text-accent/50 pt-1">{p.num}</span>
-                  <div>
-                    <h3 className="text-lg font-mono font-semibold text-foreground/90 mb-2">{p.title}</h3>
-                    <p className="text-sm text-foreground/45 font-mono leading-relaxed max-w-lg">{p.desc}</p>
+            <ol className="ink-slab">
+              {PRINCIPLES.map((p) => (
+                <li key={p.num} className="group border-t border-border first:border-t-0">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-2 px-5 sm:px-8 py-6 transition-colors duration-200 hover:bg-foreground/[0.03]">
+                    <span aria-hidden="true" className="md:col-span-1 text-2xl sm:text-3xl font-mono font-bold text-foreground/10 group-hover:text-accent/30 transition-colors duration-200 leading-none">
+                      {p.num}
+                    </span>
+                    <h3 className="md:col-span-4 text-sm sm:text-base font-mono font-semibold text-foreground/90 leading-snug">
+                      {p.title}
+                    </h3>
+                    <p className="md:col-span-7 text-xs sm:text-sm font-mono text-foreground/70 leading-relaxed">
+                      {p.desc}
+                    </p>
                   </div>
-                </motion.div>
+                </li>
               ))}
-            </div>
-          </div>
+            </ol>
+          </motion.div>
         </section>
 
-        <section className="px-6 sm:px-12 lg:px-20 py-16 border-t border-border">
-          <div className="text-backdrop p-8 sm:p-10 max-w-4xl">
-            <motion.span
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-[10px] font-mono tracking-[0.3em] uppercase text-accent block mb-10"
-            >
-              What we don&apos;t do
-            </motion.span>
+        {/* What we don't do — pull-quote statements */}
+        <section className="px-6 sm:px-12 lg:px-20 pb-14 sm:pb-20">
+          <motion.div {...reveal} className="max-w-5xl">
+            <div className="flex items-end justify-between gap-6 border-b border-foreground/20 pb-3 mb-10">
+              <h2 className="text-xl sm:text-3xl font-mono font-bold tracking-tight leading-none pb-0.5">
+                What we don&apos;t do
+              </h2>
+              <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-foreground shrink-0 pb-1">By refusal</span>
+            </div>
 
-            <div className="space-y-4">
+            <div className="space-y-8 sm:space-y-10">
               {ANTI_FEATURES.map((item, i) => (
-                <motion.p
-                  key={i}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true, margin: "-30px" }}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
-                  className="text-sm sm:text-base text-foreground/50 font-mono pl-4 border-l border-accent/30"
-                >
-                  {item}
-                </motion.p>
+                <p key={i} className="flex items-baseline gap-4 sm:gap-6 max-w-3xl">
+                  <span aria-hidden="true" className="text-[10px] font-mono text-accent/60 shrink-0 pt-2">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-lg sm:text-2xl font-mono font-semibold leading-snug text-foreground/85">
+                    {item}
+                  </span>
+                </p>
               ))}
             </div>
-          </div>
+          </motion.div>
         </section>
 
-        <section className="px-6 sm:px-12 lg:px-20 py-16 border-t border-border">
-          <div className="text-backdrop p-8 sm:p-10 max-w-4xl">
-            <motion.span
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-[10px] font-mono tracking-[0.3em] uppercase text-accent block mb-10"
-            >
-              Timeline
-            </motion.span>
-
-            <div className="relative">
-              <div className="absolute left-0 top-0 bottom-0 w-px bg-border" />
-              {TIMELINE.map((t, i) => (
-                <motion.div
-                  key={t.year}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.6, delay: i * 0.1 }}
-                  className="relative pl-8 pb-12 last:pb-0"
-                >
-                  <div className="absolute left-[-3px] top-1 w-[7px] h-[7px] rounded-full bg-accent" />
-                  <span className="text-[10px] font-mono text-muted-foreground/70 block mb-1">{t.year}</span>
-                  <p className="text-sm text-foreground/60 font-mono">{t.event}</p>
-                </motion.div>
-              ))}
+        {/* Timeline — ledger */}
+        <section className="px-6 sm:px-12 lg:px-20 pb-14 sm:pb-20">
+          <motion.div {...reveal} className="max-w-5xl">
+            <div className="flex items-end justify-between gap-6 border-b border-foreground/20 pb-3 mb-2">
+              <h2 className="text-xl sm:text-3xl font-mono font-bold tracking-tight leading-none pb-0.5">Timeline</h2>
+              <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-foreground shrink-0 pb-1">Short memory, long horizon</span>
             </div>
-          </div>
+
+            <dl className="ink-slab">
+              {TIMELINE.map((t) => (
+                <div key={t.year} className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-1 px-5 sm:px-8 py-6 border-t border-border first:border-t-0">
+                  <dt className="md:col-span-3 text-[11px] font-mono tracking-[0.2em] uppercase text-accent md:pt-0.5">
+                    {t.year}
+                  </dt>
+                  <dd className="md:col-span-9 text-sm font-mono text-foreground/70 leading-relaxed">
+                    {t.event}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </motion.div>
         </section>
 
-        <section className="px-6 sm:px-12 lg:px-20 py-24 border-t border-border">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-            className="text-backdrop p-8 sm:p-10 max-w-3xl"
-          >
-            <h2 className="text-3xl sm:text-4xl font-mono font-bold tracking-tight mb-6">
-              <span className="text-muted-foreground">Jakarta.</span>
-            </h2>
-            <p className="text-sm text-foreground/45 font-mono leading-relaxed mb-8">
+        {/* Location + quiet closing line */}
+        <section className="px-6 sm:px-12 lg:px-20 pb-24 sm:pb-32">
+          <motion.div {...reveal} className="text-backdrop px-8 py-6 sm:px-10 sm:py-8 max-w-5xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-sm font-mono text-foreground/70 leading-relaxed">
               NEO SOHO Podomoro City, Unit 3106
-              <br />
-              Jl. Letjen S. Parman Kav. 28, Tanjung Duren Selatan
-              <br />
-              Jakarta Barat, DKI Jakarta 11470
+              <span className="block text-muted-foreground">Jl. Letjen S. Parman Kav. 28, Tanjung Duren Selatan, Jakarta Barat</span>
             </p>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 text-sm font-mono text-foreground/70 hover:text-accent transition-colors"
+              className="group inline-flex items-center gap-2 text-sm font-mono text-accent underline-offset-4 hover:underline cursor-pointer shrink-0"
             >
               Get in touch
-              <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+              <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
             </Link>
           </motion.div>
         </section>

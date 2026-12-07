@@ -16,7 +16,7 @@
   --secondary: #d9d9d9;
   --secondary-foreground: #0a0a0a;
   --muted: #141414;
-  --muted-foreground: #6b6b6b;
+  --muted-foreground: #7d7d7d;
   --accent: #daa520;
   --accent-foreground: #0a0a0a;
   --destructive: #ef4444;
@@ -293,17 +293,17 @@
   }
 
   .text-backdrop {
+    /* Borderless translucent sheet — panels read as annotations on the canvas,
+       not pasted-on cards. Contrast comes from fill + text-shadow. */
     background: rgba(10, 10, 10, 0.5);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
-    border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
   }
   .light .text-backdrop {
     /* Translucent paper card — the engine ghosts through, readers fill in the blanks */
     background: rgba(255, 255, 255, 0.72);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(161, 98, 7, 0.25);
   }
 
   .ink-panel {

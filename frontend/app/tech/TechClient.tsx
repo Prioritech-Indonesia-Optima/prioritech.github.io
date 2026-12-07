@@ -6,6 +6,7 @@ import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import { Navbar } from "@/components/common/Navbar"
 import { PageScene } from "@/components/three/PageScene"
+import { easing, duration } from "@/lib/motion"
 
 const Footer = lazy(() => import("@/components/common/Footer").then((m) => ({ default: m.Footer })))
 
@@ -37,11 +38,20 @@ const STACK = [
 ]
 
 const PRINCIPLES = [
-  { title: "Type safety everywhere", desc: "If it compiles, it probably works. We use types as our first line of defense, not an afterthought." },
-  { title: "Observability over logging", desc: "Structured metrics, traces, and alerts. If you can't see it, you can't fix it." },
-  { title: "Infrastructure as code", desc: "Every environment is reproducible. No snowflake servers, no 'it works in staging'." },
-  { title: "Boring on purpose", desc: "We choose technology that will still be supported in 5 years. Innovation where it matters, stability where it doesn't." },
+  { num: "01", title: "Type safety everywhere", desc: "If it compiles, it probably works. We use types as our first line of defense, not an afterthought." },
+  { num: "02", title: "Observability over logging", desc: "Structured metrics, traces, and alerts. If you can't see it, you can't fix it." },
+  { num: "03", title: "Infrastructure as code", desc: "Every environment is reproducible. No snowflake servers, no 'it works in staging'." },
+  { num: "04", title: "Boring on purpose", desc: "We choose technology that will still be supported in 5 years. Innovation where it matters, stability where it doesn't." },
 ]
+
+const TOTAL_ITEMS = STACK.reduce((n, g) => n + g.items.length, 0)
+
+const reveal = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: duration.slow, ease: easing.outExpo },
+}
 
 export default function TechClient() {
   return (
@@ -50,106 +60,110 @@ export default function TechClient() {
       <div className="fixed inset-0 z-[1] pointer-events-none vignette" />
       <Navbar />
       <main id="main-content" className="relative z-10 pt-16">
-        <section className="px-6 sm:px-12 lg:px-20 py-24 sm:py-32">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-backdrop p-8 sm:p-10 max-w-4xl"
-          >
-            <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-accent block mb-6">
-              Technology
-            </span>
-            <h1 className="text-4xl sm:text-6xl font-mono font-bold leading-[0.95] tracking-tight mb-8">
+
+        {/* Masthead */}
+        <section className="px-6 sm:px-12 lg:px-20 pt-20 sm:pt-28 pb-14 sm:pb-20">
+          <motion.div {...reveal} className="text-backdrop p-8 sm:p-12 max-w-5xl">
+            <div className="flex items-baseline justify-between gap-4 border-b border-border pb-4 mb-10 sm:mb-14">
+              <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-accent">
+                Technology manifest
+              </span>
+              <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-foreground">
+                {TOTAL_ITEMS} tools, chosen deliberately
+              </span>
+            </div>
+
+            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-mono font-bold leading-[0.9] tracking-tight mb-8">
               <span className="block">The stack.</span>
               <span className="block text-muted-foreground">Chosen deliberately.</span>
             </h1>
-            <p className="text-base sm:text-lg text-foreground/50 font-mono leading-relaxed max-w-2xl">
+
+            <p className="text-base sm:text-lg text-foreground/70 font-mono leading-relaxed max-w-xl">
               We don&apos;t use technology because it&apos;s new. We use it because
               it solves the problem and will still be here when the system needs maintenance.
             </p>
           </motion.div>
         </section>
 
-        <section className="px-6 sm:px-12 lg:px-20 py-16 border-t border-border">
-          <div className="max-w-5xl">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/30">
-              {STACK.map((group) => (
-                <motion.div
-                  key={group.category}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  className="ink-slab p-6"
-                >
-                  <h3 className="text-[10px] font-mono tracking-[0.2em] uppercase text-accent mb-4">
+        {/* Stack ledger — one sheet, ruled rows */}
+        <section className="px-6 sm:px-12 lg:px-20 pb-14 sm:pb-20">
+          <motion.div {...reveal} className="ink-slab max-w-6xl">
+            {STACK.map((group, gi) => (
+              <div
+                key={group.category}
+                className="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-3 px-5 sm:px-8 py-7 border-t border-border first:border-t-0"
+              >
+                <div className="md:col-span-3 flex md:block items-baseline justify-between gap-3">
+                  <h2 className="text-sm font-mono font-semibold tracking-[0.15em] uppercase text-foreground/90">
                     {group.category}
-                  </h3>
-                  <ul className="space-y-2">
-                    {group.items.map((item) => (
-                      <li key={item} className="text-xs text-foreground/50 font-mono">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+                  </h2>
+                  <span aria-hidden="true" className="text-[10px] font-mono text-muted-foreground/70 md:hidden">
+                    {String(gi + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <ul className="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-baseline justify-between gap-4 border-b border-border/50 py-2 text-xs sm:text-sm font-mono text-foreground/70"
+                    >
+                      {item}
+                      <span aria-hidden="true" className="text-[10px] font-mono text-muted-foreground/50 hidden lg:inline">
+                        {String(gi + 1).padStart(2, "0")}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </motion.div>
         </section>
 
-        <section className="px-6 sm:px-12 lg:px-20 py-16 border-t border-border">
-          <div className="text-backdrop p-8 sm:p-10 max-w-4xl">
-            <motion.span
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-[10px] font-mono tracking-[0.3em] uppercase text-accent block mb-10"
-            >
-              Engineering principles
-            </motion.span>
-
-            <div className="space-y-12">
-              {PRINCIPLES.map((p, i) => (
-                <motion.div
-                  key={p.title}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative pl-6"
-                >
-                  <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-accent/40 to-transparent" />
-                  <h3 className="text-lg font-mono font-semibold text-foreground/90 mb-2">{p.title}</h3>
-                  <p className="text-sm text-foreground/45 font-mono leading-relaxed max-w-lg">{p.desc}</p>
-                </motion.div>
-              ))}
+        {/* Engineering principles — numbered ledger */}
+        <section className="px-6 sm:px-12 lg:px-20 pb-14 sm:pb-20">
+          <motion.div {...reveal} className="max-w-6xl">
+            <div className="flex items-end justify-between gap-6 border-b border-foreground/20 pb-3 mb-2">
+              <h2 className="text-xl sm:text-3xl font-mono font-bold tracking-tight leading-none pb-0.5">
+                Engineering principles
+              </h2>
+              <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-foreground shrink-0 pb-1">
+                Non-negotiable
+              </span>
             </div>
-          </div>
+
+            <ol className="ink-slab">
+              {PRINCIPLES.map((p) => (
+                <li key={p.num} className="group border-t border-border first:border-t-0">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-2 px-5 sm:px-8 py-6 transition-colors duration-200 hover:bg-foreground/[0.03]">
+                    <span aria-hidden="true" className="md:col-span-1 text-2xl sm:text-3xl font-mono font-bold text-foreground/10 group-hover:text-accent/30 transition-colors duration-200 leading-none">
+                      {p.num}
+                    </span>
+                    <h3 className="md:col-span-4 text-sm sm:text-base font-mono font-semibold text-foreground/90 leading-snug">
+                      {p.title}
+                    </h3>
+                    <p className="md:col-span-7 text-xs sm:text-sm font-mono text-foreground/70 leading-relaxed">
+                      {p.desc}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </motion.div>
         </section>
 
-        <section className="px-6 sm:px-12 lg:px-20 py-24 border-t border-border">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-            className="text-backdrop p-8 sm:p-10 max-w-3xl"
-          >
-            <h2 className="text-2xl sm:text-3xl font-mono font-bold tracking-tight mb-6">
+        {/* Quiet closing line */}
+        <section className="px-6 sm:px-12 lg:px-20 pb-24 sm:pb-32">
+          <motion.div {...reveal} className="text-backdrop px-8 py-6 sm:px-10 sm:py-8 max-w-5xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-sm font-mono text-foreground/70">
               Have a specific technical challenge?
-            </h2>
-            <p className="text-sm text-foreground/50 font-mono mb-8">
-              Tell us the constraints. We&apos;ll tell you what will work.
+              <span className="text-muted-foreground"> Tell us the constraints. We&apos;ll tell you what will work.</span>
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-3 px-6 py-3 bg-accent text-background font-mono text-sm font-semibold hover:bg-accent/90 transition-colors"
+              className="group inline-flex items-center gap-2 text-sm font-mono text-accent underline-offset-4 hover:underline cursor-pointer shrink-0"
             >
               Talk to an engineer
-              <ArrowRight size={14} />
+              <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
             </Link>
           </motion.div>
         </section>
