@@ -235,8 +235,8 @@ function HeroSection() {
         </h1>
 
         <p className="text-base sm:text-lg text-foreground/70 max-w-lg leading-relaxed font-mono text-shadow-subtle">
-          A Jakarta engineering firm. We build AI, automation, and defense systems —
-          and stay on to maintain them long after launch.
+          A Jakarta engineering firm. We build production systems across AI, security,
+          markets, automation, and enterprise software — and stay on to run them after launch.
         </p>
 
         <div className="mt-12 flex items-center gap-6">
@@ -381,9 +381,9 @@ function EngineeringSection() {
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-sm font-mono text-foreground/70 text-shadow-subtle">
-              <span className="text-accent">3</span> systems live in production.
+              <span className="text-accent">21</span> systems live or deployed.
               <span className="text-muted-foreground/70 mx-2">·</span>
-              No subcontractors.
+              No subcontractors, ever.
             </p>
             <Link
               href="/projects"

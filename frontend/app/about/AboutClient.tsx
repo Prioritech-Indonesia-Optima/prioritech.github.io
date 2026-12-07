@@ -25,9 +25,9 @@ const ANTI_FEATURES = [
 ]
 
 const TIMELINE = [
-  { year: "Oct 2025", event: "Registered in Jakarta. First production system shipped within 6 weeks." },
-  { year: "Q1 2026", event: "Three systems live in production. Five divisions formalized." },
-  { year: "2026", event: "Expanding into industrial automation and edge AI deployments." },
+  { year: "Oct 2025", event: "Registered in Jakarta. First production system shipped within six weeks." },
+  { year: "Q1 2026", event: "Three flagship platforms in daily production use. Five divisions formalized." },
+  { year: "Late 2026", event: "21 systems live or deployed across AI, security, markets, automation, and enterprise — industrial and edge deployments included." },
 ]
 
 const reveal = {
@@ -66,6 +66,11 @@ export default function AboutClient() {
               Prioritech Indonesia Optima is an engineering firm based in Jakarta.
               We design and build production-grade systems across AI, cybersecurity,
               quantitative finance, industrial automation, and enterprise software.
+            </p>
+            <p className="text-sm sm:text-base text-foreground/60 font-mono leading-relaxed max-w-xl mt-5">
+              We started Prioritech because most software projects end at handover.
+              We wanted the opposite: systems that stay understood, maintained, and
+              alive long after the invoices are paid.
             </p>
           </motion.div>
         </section>

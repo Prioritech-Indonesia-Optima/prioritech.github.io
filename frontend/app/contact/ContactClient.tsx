@@ -18,6 +18,7 @@ const EMAIL = "ivan.aurelius@prioritech.co.id"
 const FIND_US = [
   { label: "Company", lines: ["PT PRIORITECH INDONESIA OPTIMA"] },
   { label: "Office", lines: ["NEO SOHO Podomoro City, Unit 3106", "Jl. Letjen S. Parman Kav. 28", "Jakarta Barat, DKI Jakarta 11470"] },
+  { label: "Hours", lines: ["Weekdays, 09.00–18.00 WIB", "Email answered within one business day"] },
 ]
 
 const PROCESS_STEPS = [

@@ -13,26 +13,32 @@ const Footer = lazy(() => import("@/components/common/Footer").then((m) => ({ de
 const STACK = [
   {
     category: "Languages",
+    why: "One language per problem — typed by default, chosen for the job.",
     items: ["Python", "TypeScript", "Go", "Rust", "C++", "Java"],
   },
   {
     category: "AI / ML",
+    why: "Frameworks we can debug when they misbehave.",
     items: ["PyTorch", "LangChain", "Hugging Face", "ONNX Runtime", "TensorRT"],
   },
   {
     category: "Backend",
+    why: "Proven databases and message brokers where it counts.",
     items: ["FastAPI", "Node.js", "PostgreSQL", "Redis", "Kafka", "gRPC"],
   },
   {
     category: "Frontend",
+    why: "Pages that stay fast on hotel wifi.",
     items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js"],
   },
   {
     category: "Infrastructure",
+    why: "Every environment reproducible from a repo.",
     items: ["AWS", "Docker", "Kubernetes", "Terraform", "Grafana", "Prometheus"],
   },
   {
     category: "Industrial",
+    why: "Protocols the factory floor already speaks.",
     items: ["PLC (Siemens, Allen-Bradley)", "ROS 2", "MQTT", "OPC-UA", "Edge TPU"],
   },
 ]
@@ -94,9 +100,14 @@ export default function TechClient() {
                 className="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-3 px-5 sm:px-8 py-7 border-t border-border first:border-t-0"
               >
                 <div className="md:col-span-3 flex md:block items-baseline justify-between gap-3">
-                  <h2 className="text-sm font-mono font-semibold tracking-[0.15em] uppercase text-foreground/90">
-                    {group.category}
-                  </h2>
+                  <div>
+                    <h2 className="text-sm font-mono font-semibold tracking-[0.15em] uppercase text-foreground/90">
+                      {group.category}
+                    </h2>
+                    <p className="text-[11px] font-mono text-muted-foreground mt-2 leading-relaxed">
+                      {group.why}
+                    </p>
+                  </div>
                   <span aria-hidden="true" className="text-[10px] font-mono text-muted-foreground/70 md:hidden">
                     {String(gi + 1).padStart(2, "0")}
                   </span>

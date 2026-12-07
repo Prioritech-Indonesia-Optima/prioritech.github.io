@@ -13,6 +13,7 @@ const Footer = lazy(() => import("@/components/common/Footer").then((m) => ({ de
 const DIVISIONS = [
   {
     id: "ai-systems",
+    projectAnchor: "ai-systems",
     num: "01",
     name: "AI Systems & Orchestration",
     title: "AI you can audit.",
@@ -22,6 +23,7 @@ const DIVISIONS = [
   },
   {
     id: "cybersecurity",
+    projectAnchor: "cybersecurity",
     num: "02",
     name: "Cybersecurity Intelligence",
     title: "Security that keeps up.",
@@ -31,6 +33,7 @@ const DIVISIONS = [
   },
   {
     id: "quantitative",
+    projectAnchor: "quantitative",
     num: "03",
     name: "Quantitative Engineering",
     title: "ML forecasts that ship to production.",
@@ -40,6 +43,7 @@ const DIVISIONS = [
   },
   {
     id: "automation",
+    projectAnchor: "automation",
     num: "04",
     name: "Automation & Robotics",
     title: "Software that drives real machines.",
@@ -49,6 +53,7 @@ const DIVISIONS = [
   },
   {
     id: "applied",
+    projectAnchor: "enterprise",
     num: "05",
     name: "Applied Product Engineering",
     title: "The systems the business runs on.",
@@ -143,7 +148,7 @@ export default function DivisionsClient() {
                   {d.projects.map((p) => (
                     <Link
                       key={p}
-                      href="/projects"
+                      href={`/projects#${d.projectAnchor}`}
                       className="group inline-flex items-center gap-2 text-xs font-mono text-foreground/70 hover:text-accent underline-offset-4 hover:underline transition-colors cursor-pointer"
                     >
                       {p}

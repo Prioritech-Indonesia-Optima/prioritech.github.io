@@ -135,7 +135,7 @@ export default function ProjectsClient() {
         {CATEGORIES.map((cat, ci) => {
           const start = CATEGORIES.slice(0, ci).reduce((n, c) => n + c.projects.length, 0)
           return (
-            <section key={cat.id} className="px-6 sm:px-12 lg:px-20 pb-14 sm:pb-20">
+            <section key={cat.id} id={cat.id} className="px-6 sm:px-12 lg:px-20 pb-14 sm:pb-20 scroll-mt-20">
               <motion.div {...reveal}>
                 {/* Category rule — oversized ghost numeral + name + count */}
                 <div className="flex items-end justify-between gap-6 border-b border-foreground/20 pb-3">
