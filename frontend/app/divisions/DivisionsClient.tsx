@@ -6,56 +6,69 @@ import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import { Navbar } from "@/components/common/Navbar"
 import { PageScene } from "@/components/three/PageScene"
+import { easing, duration } from "@/lib/motion"
 
 const Footer = lazy(() => import("@/components/common/Footer").then((m) => ({ default: m.Footer })))
 
 const DIVISIONS = [
   {
     id: "ai-systems",
+    projectAnchor: "ai-systems",
     num: "01",
     name: "AI Systems & Orchestration",
-    title: "Decisions that explain themselves.",
-    body: "Retrieval, agent orchestration, and workflow engines built for the audit trail. Every output is traceable; every escalation routes to the right human.",
+    title: "AI you can audit.",
+    body: "We build retrieval, agent orchestration, and workflow engines where every output traces back to its source — and anything the system isn't sure about gets routed to a human instead of guessed at.",
     capabilities: ["RAG pipelines", "Multi-agent orchestration", "Workflow engines with audit", "Custom evals & guardrails", "Vector + structured stores", "On-prem & cloud deployment"],
     projects: ["Intelligent Query Assistant", "Context-Aware Data Engine", "Code Prioritech"],
   },
   {
     id: "cybersecurity",
+    projectAnchor: "cybersecurity",
     num: "02",
     name: "Cybersecurity Intelligence",
-    title: "Defenses that adapt faster than threats.",
-    body: "Autonomous pentesting with sandboxed exploit chains. Graph correlation across logs, network, and identity. Every vulnerability arrives with evidence and a remediation path.",
+    title: "Security that keeps up.",
+    body: "Autonomous pentesting with sandboxed exploit chains, plus graph correlation across logs, network, and identity. Every finding arrives with evidence and a fix path — not just an alert.",
     capabilities: ["AI-assisted pentesting", "Anomaly detection", "Graph-based risk modeling", "Threat intel pipelines", "Zero-trust architecture", "Security posture automation"],
     projects: ["Virtual Penetration Framework", "Threat Graph Correlator"],
   },
   {
     id: "quantitative",
+    projectAnchor: "quantitative",
     num: "03",
     name: "Quantitative Engineering",
     title: "ML forecasts that ship to production.",
-    body: "Trained on tick data with confidence bands wide enough to trust. Volatility regime detection drives signal sizing in real time. Designed for the desk — not the paper trade.",
+    body: "Trained on tick data, with confidence bands wide enough to trust and volatility regime detection that drives signal sizing in real time. Built for the desk, not the backtest.",
     capabilities: ["Predictive modeling", "Real-time signal generation", "Trading automation", "Volatility regime detection", "Portfolio optimization", "Risk management"],
     projects: ["Market Forecast Engine", "Breakout Probability Model", "Agentic Finance Tracker"],
   },
   {
     id: "automation",
+    projectAnchor: "automation",
     num: "04",
     name: "Automation & Robotics",
-    title: "Bridging silicon and software.",
-    body: "PLC, robotics, IoT — production-grade automation with deterministic timing and resilient failure modes. Edge inference on commodity hardware. We connect data to motion.",
+    title: "Software that drives real machines.",
+    body: "PLC, robotics, and IoT automation that has to behave deterministically on a factory floor. Edge inference on commodity hardware — the cloud is never close enough for control loops.",
     capabilities: ["PLC programming", "Robotics & ROS", "IoT framework integration", "Edge computing & vision", "Industrial data connectivity", "Motion control systems"],
     projects: ["Edge-Vision Analytics", "PLC Automation Suite", "Robotic R&D Series"],
   },
   {
     id: "applied",
+    projectAnchor: "enterprise",
     num: "05",
     name: "Applied Product Engineering",
-    title: "Enterprise platforms, end-to-end.",
-    body: "ERP, WMS, SCM, CRM, HRIS, MES — built for operators, not procurement. Single ledger of truth, modular by design, deployed on infrastructure you control.",
+    title: "The systems the business runs on.",
+    body: "ERP, WMS, SCM, CRM, HRIS, and MES built for the people who actually use them. One ledger of truth, modular where it matters, running on infrastructure you control.",
     capabilities: ["Enterprise backend systems", "Full-stack web applications", "API design at scale", "Database optimization", "Cloud-agnostic deployment", "Mobile development"],
     projects: ["ERP Suite", "WMS / SCM / CRM", "Therapeutic Dialogue AI"],
   },
 ]
+
+const reveal = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: duration.slow, ease: easing.outExpo },
+}
 
 export default function DivisionsClient() {
   return (
@@ -64,96 +77,103 @@ export default function DivisionsClient() {
       <div className="fixed inset-0 z-[1] pointer-events-none vignette" />
       <Navbar />
       <main id="main-content" className="relative z-10 pt-16">
-        <section className="px-6 sm:px-12 lg:px-20 py-24 sm:py-32">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-backdrop p-8 sm:p-10 max-w-4xl"
-          >
-            <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-accent block mb-6">
-              Divisions
-            </span>
-            <h1 className="text-4xl sm:text-6xl font-mono font-bold leading-[0.95] tracking-tight mb-8">
-              <span className="block">Five disciplines.</span>
+
+        {/* Masthead */}
+        <section className="px-6 sm:px-12 lg:px-20 pt-20 sm:pt-28 pb-14 sm:pb-20">
+          <motion.div {...reveal} className="text-backdrop p-8 sm:p-12 max-w-5xl">
+            <div className="flex items-baseline justify-between gap-4 border-b border-border pb-4 mb-10 sm:mb-14">
+              <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-accent">
+                Divisions
+              </span>
+              <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-foreground">
+                05 operating units
+              </span>
+            </div>
+
+            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-mono font-bold leading-[0.9] tracking-tight mb-8">
+              <span className="block">Five divisions.</span>
               <span className="block text-muted-foreground">One standard.</span>
             </h1>
-            <p className="text-base sm:text-lg text-foreground/50 font-mono leading-relaxed max-w-2xl">
+
+            <p className="text-base sm:text-lg text-foreground/70 font-mono leading-relaxed max-w-xl">
               Each division operates independently but shares the same engineering
               bar: production-grade, auditable, built to be maintained.
             </p>
           </motion.div>
         </section>
 
+        {/* Division spec spreads */}
         {DIVISIONS.map((d, i) => (
-          <section key={d.id} id={d.id} className="px-6 sm:px-12 lg:px-20 py-20 border-t border-border">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="text-backdrop p-8 sm:p-10 max-w-5xl"
-            >
-              <div className="flex items-baseline gap-4 mb-6">
-                <span className="text-[10px] font-mono text-accent/50">{d.num}</span>
-                <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-foreground">
-                  {d.name}
+          <section key={d.id} id={d.id} className="px-6 sm:px-12 lg:px-20 py-14 sm:py-20 border-t border-border scroll-mt-20">
+            <motion.div {...reveal} className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-8 max-w-6xl">
+
+              {/* Ghost numeral + division name */}
+              <div className={`lg:col-span-4 ${i % 2 === 1 ? "lg:order-2 lg:text-right" : ""}`}>
+                <span
+                  aria-hidden="true"
+                  className="block text-7xl sm:text-8xl lg:text-9xl font-mono font-bold leading-[0.8] text-foreground/[0.16] select-none"
+                >
+                  {d.num}
                 </span>
+                <h2 className="text-[11px] font-mono tracking-[0.25em] uppercase text-accent mt-4">
+                  {d.name}
+                </h2>
               </div>
 
-              <h2 className="text-2xl sm:text-4xl font-mono font-bold tracking-tight mb-6">
-                {d.title}
-              </h2>
+              {/* Spec body */}
+              <div className={`lg:col-span-8 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+                <h3 className="text-2xl sm:text-4xl font-mono font-bold tracking-tight leading-tight mb-5">
+                  {d.title}
+                </h3>
 
-              <p className="text-sm sm:text-base text-foreground/50 font-mono leading-relaxed max-w-2xl mb-10">
-                {d.body}
-              </p>
+                <p className="text-sm sm:text-base text-foreground/70 font-mono leading-relaxed max-w-2xl mb-10">
+                  {d.body}
+                </p>
 
-              <div className="grid sm:grid-cols-2 gap-x-12 gap-y-2 mb-10">
-                {d.capabilities.map((cap) => (
-                  <div key={cap} className="flex items-center gap-3 py-2 border-b border-border/50">
-                    <span className="w-1 h-1 rounded-full bg-accent/50 flex-shrink-0" />
-                    <span className="text-xs sm:text-sm text-foreground/50 font-mono">{cap}</span>
-                  </div>
-                ))}
-              </div>
+                {/* Capability ledger */}
+                <ul className={`grid sm:grid-cols-2 gap-x-12 border-t border-border ${i % 2 === 1 ? "sm:text-right" : ""}`}>
+                  {d.capabilities.map((cap) => (
+                    <li
+                      key={cap}
+                      className={`flex items-center gap-3 py-2.5 border-b border-border/60 text-xs sm:text-sm font-mono text-foreground/70 ${i % 2 === 1 ? "sm:flex-row-reverse" : ""}`}
+                    >
+                      <span aria-hidden="true" className={`w-1 h-px bg-accent/50 shrink-0 ${i % 2 === 1 ? "" : ""}`} />
+                      {cap}
+                    </li>
+                  ))}
+                </ul>
 
-              <div className="flex flex-wrap gap-3">
-                {d.projects.map((p) => (
-                  <Link
-                    key={p}
-                    href="/projects"
-                    className="inline-flex items-center gap-2 px-4 py-2 border border-border text-foreground/50 font-mono text-xs hover:border-accent/40 hover:text-foreground transition-colors"
-                  >
-                    {p}
-                    <ArrowRight size={12} />
-                  </Link>
-                ))}
+                {/* Related systems — text links, not chips */}
+                <div className={`flex flex-wrap gap-x-8 gap-y-3 mt-8 ${i % 2 === 1 ? "sm:justify-end" : ""}`}>
+                  {d.projects.map((p) => (
+                    <Link
+                      key={p}
+                      href={`/projects#${d.projectAnchor}`}
+                      className="group inline-flex items-center gap-2 text-xs font-mono text-foreground/70 hover:text-accent underline-offset-4 hover:underline transition-colors cursor-pointer"
+                    >
+                      {p}
+                      <ArrowRight size={12} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </Link>
+                  ))}
+                </div>
               </div>
             </motion.div>
           </section>
         ))}
 
-        <section className="px-6 sm:px-12 lg:px-20 py-24 border-t border-border">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-            className="text-backdrop p-8 sm:p-10 max-w-3xl"
-          >
-            <h2 className="text-2xl sm:text-3xl font-mono font-bold tracking-tight mb-6">
-              Ready to scope a system?
-            </h2>
-            <p className="text-sm text-foreground/50 font-mono mb-8">
-              Tell us what you need to outlast its requirements.
+        {/* Quiet closing line */}
+        <section className="px-6 sm:px-12 lg:px-20 py-16 sm:py-24 border-t border-border">
+          <motion.div {...reveal} className="text-backdrop px-8 py-6 sm:px-10 sm:py-8 max-w-5xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-sm font-mono text-foreground/70">
+              Ready to scope something?
+              <span className="text-muted-foreground"> Tell us what you&apos;re trying to build.</span>
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-3 px-6 py-3 bg-accent text-background font-mono text-sm font-semibold hover:bg-accent/90 transition-colors"
+              className="group inline-flex items-center gap-2 text-sm font-mono text-accent underline-offset-4 hover:underline cursor-pointer shrink-0"
             >
               Start a conversation
-              <ArrowRight size={14} />
+              <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
             </Link>
           </motion.div>
         </section>

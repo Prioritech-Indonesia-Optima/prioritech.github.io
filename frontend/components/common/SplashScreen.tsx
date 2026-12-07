@@ -27,11 +27,12 @@ interface SplashScreenProps {
  * @param show - Whether to display the splash screen
  */
 export function SplashScreen({ onComplete, show }: SplashScreenProps) {
-  const [isLight, setIsLight] = useState(false)
-
-  useEffect(() => {
-    setIsLight(document.documentElement.classList.contains("light"))
-  }, [])
+  // Only rendered client-side (after the wrapper's effect), so reading the
+  // class list directly is safe and avoids the wrong-logo flash a
+  // mount-time effect caused.
+  const [isLight] = useState(
+    () => typeof document !== "undefined" && document.documentElement.classList.contains("light")
+  )
 
   useEffect(() => {
     if (show) {

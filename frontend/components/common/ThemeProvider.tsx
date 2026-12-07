@@ -1,27 +1,42 @@
 "use client"
 
-import React, { useEffect, useState, createContext, useContext } from "react"
+import React, { createContext, useContext, useSyncExternalStore, useCallback } from "react"
+import { MotionConfig } from "framer-motion"
+
+const THEME_EVENT = "prioritech-theme-change"
+
+// The inline script in app/layout.tsx applies the .light class before React
+// hydrates, so the class list is already correct on the client. Reading it
+// synchronously (with a stable server snapshot) avoids the dark→light flash
+// that a mount-time useEffect correction caused.
+function subscribe(callback: () => void): () => void {
+  window.addEventListener(THEME_EVENT, callback)
+  return () => window.removeEventListener(THEME_EVENT, callback)
+}
+
+function getThemeSnapshot(): "dark" | "light" {
+  return document.documentElement.classList.contains("light") ? "light" : "dark"
+}
+
+function getThemeServerSnapshot(): "dark" | "light" {
+  return "dark"
+}
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<"dark" | "light">("dark")
+  const theme = useSyncExternalStore(subscribe, getThemeSnapshot, getThemeServerSnapshot)
 
-  useEffect(() => {
-    const stored = localStorage.getItem("prioritech-theme")
-    const initial: "dark" | "light" = stored === "light" ? "light" : "dark"
-    setTheme(initial)
-    document.documentElement.classList.toggle("light", initial === "light")
-  }, [])
-
-  const toggle = () => {
-    const next = theme === "dark" ? "light" : "dark"
-    setTheme(next)
+  const toggle = useCallback(() => {
+    const next = getThemeSnapshot() === "dark" ? "light" : "dark"
     localStorage.setItem("prioritech-theme", next)
     document.documentElement.classList.toggle("light", next === "light")
-  }
+    window.dispatchEvent(new Event(THEME_EVENT))
+  }, [])
 
   return (
     <ThemeContext.Provider value={{ theme, toggle }}>
-      {children}
+      {/* reducedMotion="user": every framer-motion animation/whileInView reveal
+          collapses to its final state for users who prefer reduced motion. */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeContext.Provider>
   )
 }

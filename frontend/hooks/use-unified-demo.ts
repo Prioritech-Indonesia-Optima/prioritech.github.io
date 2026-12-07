@@ -124,8 +124,8 @@ export function useUnifiedDemo(
   const [isFreezing, setIsFreezing] = useState(false)
   const [isAnimating, setIsAnimating] = useState(false)
   
-  const intervalRef = useRef<NodeJS.Timeout>()
-  const freezeTimeoutRef = useRef<NodeJS.Timeout>()
+  const intervalRef = useRef<NodeJS.Timeout | undefined>(undefined)
+  const freezeTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined)
   
   // Show cursor when animating current line
   const showCursor = isAnimating && visibleLineCount < lines.length

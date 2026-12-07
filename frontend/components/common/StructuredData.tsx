@@ -133,8 +133,8 @@ export function StructuredData({
   organization, 
   website, 
   localBusiness 
-}: StructuredDataProps): JSX.Element {
-  const scripts: JSX.Element[] = []
+}: StructuredDataProps): React.JSX.Element {
+  const scripts: React.JSX.Element[] = []
 
   if (organization) {
     scripts.push(

@@ -11,16 +11,16 @@ import { SectionIndicator, ScrollProgress, useScrollProgress } from "@/component
 const Footer = lazy(() => import("@/components/common/Footer").then((m) => ({ default: m.Footer })))
 
 const DIVISIONS = [
-  { num: "01", name: "AI Systems & Orchestration", desc: "LLM pipelines, agent frameworks, RAG architectures" },
-  { num: "02", name: "Cybersecurity Intelligence", desc: "Threat modeling, SOC automation, red teaming" },
-  { num: "03", name: "Quantitative Engineering", desc: "Pricing models, risk engines, execution systems" },
-  { num: "04", name: "Automation & Robotics", desc: "Edge vision, PLC integration, physical AI" },
-  { num: "05", name: "Applied Product Engineering", desc: "Full-stack systems, data platforms, integrations" },
+  { num: "01", slug: "ai-systems", name: "AI Systems & Orchestration", desc: "LLM pipelines, agent frameworks, RAG architectures" },
+  { num: "02", slug: "cybersecurity", name: "Cybersecurity Intelligence", desc: "Threat modeling, SOC automation, red teaming" },
+  { num: "03", slug: "quantitative", name: "Quantitative Engineering", desc: "Pricing models, risk engines, execution systems" },
+  { num: "04", slug: "automation", name: "Automation & Robotics", desc: "Edge vision, PLC integration, physical AI" },
+  { num: "05", slug: "applied", name: "Applied Product Engineering", desc: "Full-stack systems, data platforms, integrations" },
 ]
 
 const CAPABILITIES = [
   { label: "Architecture", detail: "System design that survives contact with production" },
-  { label: "Implementation", detail: "Type-safe, tested, documented — not just working" },
+  { label: "Implementation", detail: "Typed, tested, documented. \"It works\" isn't a deliverable." },
   { label: "Operations", detail: "Monitoring, alerting, and runbooks from day one" },
   { label: "Evolution", detail: "Systems designed to be modified, not replaced" },
 ]
@@ -49,55 +49,55 @@ export default function HomePage() {
         <HeroSection />
         <StageSection
           index="Stage 02 — Disassembly"
-          title="We take systems apart until nothing is mysterious."
-          line="Nacelle panels release first. Then every module slides out, forward to aft, one at a time."
+          title="First job on an inherited system: take it apart."
+          line="Panels first, then every module out, one at a time. We do the same with software nobody else wants to touch."
           align="right"
         />
         <StageSection
           index="Stage 03 — Exploded view"
-          title="Complexity is a choice. We choose legibility."
-          line="If a system cannot be drawn in parts, it cannot be maintained by strangers."
+          title="Every system, drawn in parts."
+          line="If we can't sketch how it comes apart, we don't understand it well enough to build it. Strangers maintain this — plan for that."
           align="left"
         />
         <DivisionsSection />
         <StageSection
           index="Stage 04 — Reassembly"
-          title="Everything we ship is designed to be rebuilt."
-          line="Parts return in reverse order. Tolerances hold. No surprises on the bench."
+          title="Handover should be boring."
+          line="Parts go back in reverse order, same tolerances, same labels. Nobody should need us to run it afterwards."
           align="right"
         />
         <PrinciplesSection />
         <EngineeringSection />
         <StageSection
           index="Stage 05 — Intake"
-          title="We listen at full width before we compress."
-          line="2.8 metres of fan. 1,250 kilograms a second. Airflow first, pressure later."
+          title="We ask hard questions before we design anything."
+          line="This engine pulls in 1,250 kilos of air a second. Requirements gathering works the same way: volume first, pressure later."
           align="left"
         />
         <StageSection
           index="Stage 06 — Compression"
-          title="Pressure is the point."
-          line="Constraints do not slow engineering down. They are the fuel."
+          title="Constraints are useful."
+          line="Budget, deadlines, legacy hardware — they tell us where the engineering matters. We'd rather have them than guess."
           align="right"
         />
         <QuoteSection />
         <StageSection
           index="Stage 07 — Combustion"
-          title="Ideas do not count until they burn."
-          line="We ship ignition, not slides. Live systems, in production, under load."
+          title="A demo that runs under load beats a deck."
+          line="We ship working systems to production and let them take the heat. Slides never get paged at 3 a.m."
           align="left"
         />
         <ProcessSection />
         <StageSection
           index="Stage 08 — Exhaust"
-          title="Measure the thrust, not the noise."
-          line="Monitoring, SLOs, and runbooks — the exhaust of good engineering is visible."
+          title="If monitoring doesn't show it, it isn't done."
+          line="Metrics, SLOs, runbooks. You should be able to see what a system is doing without asking it politely."
           align="right"
         />
         <StageSection
           index="Stage 09 — Full throttle"
-          title="Boring on purpose. Relentless by temperament."
-          line="N1 98%. The whole machine alive, doing exactly what it was drawn to do."
+          title="The goal is a quiet production log."
+          line="N1 at 98%, nothing on fire, no heroics. That's what healthy looks like."
           align="left"
         />
         <ContactSection />
@@ -111,10 +111,10 @@ export default function HomePage() {
 }
 
 const PRINCIPLES = [
-  { num: "I", title: "Ownership is the whole job", desc: "We don't hand off and disappear. If it runs in production, it runs on our watch too." },
-  { num: "II", title: "Taste is a technical skill", desc: "Naming, structure, and restraint are engineering decisions — not decoration applied later." },
-  { num: "III", title: "Boring on purpose", desc: "We spend the innovation budget in exactly one place: where it earns rent. Everything else is proven steel." },
-  { num: "IV", title: "Slow to promise, fast to prove", desc: "Estimates stay conservative. Deltas stay incremental. Demos stay live." },
+  { num: "I", title: "We own what we ship", desc: "If it's running in production, it's our problem too. No handoffs to a later team, no ticket tennis." },
+  { num: "II", title: "Code quality is a requirement", desc: "Naming, structure, and how obvious the code is all affect maintenance. We treat them as engineering, not decoration." },
+  { num: "III", title: "Innovation only where it pays", desc: "Proven tools everywhere except the one part that's actually new. The new part gets all the attention, then." },
+  { num: "IV", title: "We show working software early", desc: "Estimates stay conservative and demos stay live. You see progress in a browser, not in a status deck." },
 ]
 
 function StageSection({ index, title, line, align }: { index: string; title: string; line: string; align: "left" | "right" }) {
@@ -153,11 +153,11 @@ function PrinciplesSection() {
           className="mb-16 text-backdrop p-6 sm:p-8"
         >
           <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-accent block mb-4 text-shadow-subtle">
-            04 — Operating temperament
+            04 — Principles
           </span>
           <h2 className="text-3xl sm:text-5xl font-mono font-bold tracking-tight text-shadow-deep">
-            Skills get hired.<br />
-            <span className="text-muted-foreground">Temperament gets trusted.</span>
+            How we behave<br />
+            <span className="text-muted-foreground">when a project goes sideways.</span>
           </h2>
         </motion.div>
 
@@ -165,17 +165,22 @@ function PrinciplesSection() {
           {PRINCIPLES.map((pr, i) => (
             <motion.div
               key={pr.num}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="ink-slab p-6 sm:p-8"
+              className="ink-slab p-6 sm:p-8 group"
             >
-              <span className="text-[10px] font-mono text-accent/50 block mb-4">{pr.num}</span>
+              <span
+                aria-hidden="true"
+                className="block text-4xl sm:text-5xl font-mono font-bold leading-none text-foreground/10 group-hover:text-accent/25 transition-colors duration-200 mb-5"
+              >
+                {pr.num}
+              </span>
               <h3 className="text-sm sm:text-base font-mono font-semibold text-foreground/90 mb-3 leading-snug text-shadow-subtle">
                 {pr.title}
               </h3>
-              <p className="text-xs sm:text-sm font-mono text-muted-foreground leading-relaxed text-shadow-subtle">
+              <p className="text-xs sm:text-sm font-mono text-foreground/70 leading-relaxed text-shadow-subtle">
                 {pr.desc}
               </p>
             </motion.div>
@@ -197,11 +202,11 @@ function QuoteSection() {
         className="max-w-3xl mx-auto text-center text-backdrop p-8 sm:p-10"
       >
         <p className="text-2xl sm:text-4xl font-mono font-bold leading-snug tracking-tight text-foreground/90 text-shadow-deep">
-          &ldquo;Software is infrastructure.<br />
-          <span className="text-muted-foreground">Infrastructure deserves engineers who stay.&rdquo;</span>
+          &ldquo;The job isn&rsquo;t done at launch.<br />
+          <span className="text-muted-foreground">It&rsquo;s done when someone else can run it at 3 a.m.&rdquo;</span>
         </p>
         <footer className="mt-8 text-[10px] font-mono tracking-[0.3em] uppercase text-accent text-shadow-subtle">
-          — Operating principle #01
+          — How we staff engagements
         </footer>
       </motion.blockquote>
     </section>
@@ -219,20 +224,19 @@ function HeroSection() {
         className="relative max-w-4xl min-w-0 text-backdrop p-8 sm:p-10"
       >
         <div className="flex items-center gap-3 mb-8">
-          <span className="w-2 h-2 rounded-full bg-accent animate-pulse-dot" />
           <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-foreground/50 text-shadow-subtle">
             Prioritech Indonesia Optima
           </span>
         </div>
 
         <h1 className="text-4xl sm:text-7xl lg:text-8xl font-mono font-bold leading-[0.9] tracking-tight mb-8 text-shadow-deep">
-          <span className="block">Engineering</span>
-          <span className="block text-muted-foreground">that endures.</span>
+          <span className="block">We build it.</span>
+          <span className="block text-muted-foreground">We run it.</span>
         </h1>
 
-        <p className="text-base sm:text-lg text-foreground/50 max-w-lg leading-relaxed font-mono text-shadow-subtle">
-          We build production systems for AI, automation, and defense.
-          Designed in Jakarta. Built to outlast their requirements.
+        <p className="text-base sm:text-lg text-foreground/70 max-w-lg leading-relaxed font-mono text-shadow-subtle">
+          A Jakarta engineering firm. We build production systems across AI, security,
+          markets, automation, and enterprise software — and stay on to run them after launch.
         </p>
 
         <div className="mt-12 flex items-center gap-6">
@@ -258,9 +262,8 @@ function HeroSection() {
           rel="noopener noreferrer"
           className="mt-10 inline-flex items-center gap-2 border border-accent/40 px-4 py-2.5 font-mono text-xs text-foreground/80 hover:border-accent hover:text-accent transition-colors"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse-dot" />
           Now open source — code.prioritech.co.id
-          <ArrowUpRight size={12} />
+          <ArrowUpRight size={12} aria-hidden="true" />
         </a>
       </motion.div>
 
@@ -288,33 +291,39 @@ function DivisionsSection() {
             02 — Divisions
           </span>
           <h2 className="text-3xl sm:text-5xl font-mono font-bold tracking-tight text-shadow-deep">
-            Five disciplines.<br />
+            Five divisions.<br />
             <span className="text-muted-foreground">One standard.</span>
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border/30">
-          {DIVISIONS.map((d, i) => (
-            <motion.div
-              key={d.num}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className={`relative ink-slab p-6 sm:p-8 group hover:bg-main transition-colors duration-300 ${i === DIVISIONS.length - 1 ? "lg:col-span-2" : ""}`}
-            >
-              <span className="text-[10px] font-mono text-accent/50 block mb-4">
-                {d.num}
-              </span>
-              <h3 className="text-sm sm:text-base font-mono font-semibold text-foreground/90 mb-2 leading-snug text-shadow-subtle">
-                {d.name}
-              </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground font-mono leading-relaxed text-shadow-subtle">
-                {d.desc}
-              </p>
-              <div className="absolute top-6 right-6 w-1 h-1 rounded-full bg-foreground/20 group-hover:bg-accent transition-colors" />
-            </motion.div>
-          ))}
+        <div className="ink-slab">
+          <ol>
+            {DIVISIONS.map((d, i) => (
+              <motion.li
+                key={d.num}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: i * 0.05 }}
+                className="border-t border-border first:border-t-0"
+              >
+                <Link
+                  href={`/divisions#${d.slug}`}
+                  className="group grid grid-cols-1 sm:grid-cols-12 gap-x-6 gap-y-1 px-5 sm:px-8 py-5 sm:py-6 transition-colors duration-200 hover:bg-foreground/[0.03] cursor-pointer"
+                >
+                  <span aria-hidden="true" className="sm:col-span-1 text-[11px] font-mono text-muted-foreground/70 pt-0.5">
+                    {d.num}
+                  </span>
+                  <h3 className="sm:col-span-5 text-sm sm:text-base font-mono font-semibold text-foreground/90 leading-snug transition-colors duration-200 group-hover:text-accent text-shadow-subtle">
+                    {d.name}
+                  </h3>
+                  <p className="sm:col-span-6 text-xs sm:text-sm font-mono text-foreground/70 leading-relaxed text-shadow-subtle">
+                    {d.desc}
+                  </p>
+                </Link>
+              </motion.li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
@@ -337,8 +346,8 @@ function EngineeringSection() {
             03 — Engineering
           </span>
           <h2 className="text-3xl sm:text-5xl font-mono font-bold tracking-tight text-shadow-deep">
-            Built like<br />
-            <span className="text-muted-foreground">infrastructure.</span>
+            What that looks like<br />
+            <span className="text-muted-foreground">in practice.</span>
           </h2>
         </motion.div>
 
@@ -356,7 +365,7 @@ function EngineeringSection() {
               <h3 className="text-lg sm:text-xl font-mono font-semibold text-foreground/90 mb-3 text-shadow-subtle">
                 {c.label}
               </h3>
-              <p className="text-sm text-foreground/45 font-mono leading-relaxed max-w-sm text-shadow-subtle">
+              <p className="text-sm text-foreground/70 font-mono leading-relaxed max-w-sm text-shadow-subtle">
                 {c.detail}
               </p>
             </motion.div>
@@ -368,13 +377,13 @@ function EngineeringSection() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-20 p-6 sm:p-8 border ink-slab"
+          className="mt-20 p-6 sm:p-8 ink-slab"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-sm font-mono text-foreground/60 text-shadow-subtle">
-              <span className="text-accent">3</span> systems live in production.
+            <p className="text-sm font-mono text-foreground/70 text-shadow-subtle">
+              <span className="text-accent">21</span> systems live or deployed.
               <span className="text-muted-foreground/70 mx-2">·</span>
-              <span className="text-accent">0</span> subcontractors, ever.
+              No subcontractors, ever.
             </p>
             <Link
               href="/projects"
@@ -403,11 +412,11 @@ function ProcessSection() {
           className="mb-20 text-backdrop p-6 sm:p-8"
         >
           <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-accent block mb-4 text-shadow-subtle">
-            04 — Process
+            05 — Process
           </span>
           <h2 className="text-3xl sm:text-5xl font-mono font-bold tracking-tight text-shadow-deep">
-            Four phases.<br />
-            <span className="text-muted-foreground">No surprises.</span>
+            How an engagement runs.<br />
+            <span className="text-muted-foreground">Start to finish.</span>
           </h2>
         </motion.div>
 
@@ -425,13 +434,18 @@ function ProcessSection() {
             >
               <div className="absolute left-[-3px] top-1 w-[7px] h-[7px] rounded-full bg-accent" />
               <div className="text-backdrop p-5 sm:p-6">
-                <span className="text-[10px] font-mono text-muted-foreground/70 block mb-2">
-                  PHASE {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-xl sm:text-2xl font-mono font-semibold text-foreground/90 mb-3 text-shadow-subtle">
-                  {p.phase}
-                </h3>
-                <p className="text-sm text-foreground/45 font-mono leading-relaxed max-w-md text-shadow-subtle">
+                <div className="flex items-baseline gap-4 mb-2">
+                  <span
+                    aria-hidden="true"
+                    className="text-3xl sm:text-4xl font-mono font-bold leading-none text-accent/30"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-mono font-semibold text-foreground/90 text-shadow-subtle">
+                    {p.phase}
+                  </h3>
+                </div>
+                <p className="text-sm text-foreground/70 font-mono leading-relaxed max-w-md text-shadow-subtle">
                   {p.desc}
                 </p>
               </div>
@@ -455,17 +469,17 @@ function ContactSection() {
         className="relative max-w-3xl w-full text-backdrop p-8 sm:p-10"
       >
         <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-accent block mb-6 text-shadow-subtle">
-          05 — Contact
+          06 — Contact
         </span>
 
         <h2 className="text-4xl sm:text-6xl lg:text-7xl font-mono font-bold leading-[0.95] tracking-tight mb-8 text-shadow-deep">
-          <span className="block">Ready to build</span>
-          <span className="block text-muted-foreground">something real?</span>
+          <span className="block">Got a system</span>
+          <span className="block text-muted-foreground">that needs building?</span>
         </h2>
 
-        <p className="text-base sm:text-lg text-foreground/50 font-mono leading-relaxed mb-12 max-w-lg text-shadow-subtle">
-          Tell us what you need to outlast its requirements.
-          We&apos;ll architect the system that gets there.
+        <p className="text-base sm:text-lg text-foreground/70 font-mono leading-relaxed mb-12 max-w-lg text-shadow-subtle">
+          Send us the problem, the constraints, and what success looks like
+          a year from now. We&apos;ll come back with an architecture and an honest timeline.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4">

@@ -37,15 +37,17 @@ export function useScrollProgress(): [React.RefObject<HTMLDivElement>, React.Ref
 
   useEffect(() => {
     let raf: number
+    // Cache the scrollable distance; reading scrollHeight per scroll frame
+    // forces a synchronous layout whenever styles are dirty.
+    let total = 0
     const sync = () => {
       startsRef.current = measureSectionStarts()
+      const el = containerRef.current
+      if (el) total = el.scrollHeight - window.innerHeight
     }
     const onScroll = () => {
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
-        const el = containerRef.current
-        if (!el) return
-        const total = el.scrollHeight - window.innerHeight
         const p = total > 0 ? window.scrollY / total : 0
         if (barRef.current) barRef.current.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`
         const starts = startsRef.current
