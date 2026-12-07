@@ -16,7 +16,7 @@
   --secondary: #d9d9d9;
   --secondary-foreground: #0a0a0a;
   --muted: #141414;
-  --muted-foreground: #6b6b6b;
+  --muted-foreground: #7d7d7d;
   --accent: #daa520;
   --accent-foreground: #0a0a0a;
   --destructive: #ef4444;
@@ -293,17 +293,16 @@
   }
 
   .text-backdrop {
-    /* No backdrop-filter here: MASTER.md restricts blur to sticky chrome
-       (navbar/footer/modal). Re-blurring dozens of in-flow panels over the
-       animating WebGL canvas every frame was the biggest steady-state GPU
-       cost. The translucent fill + text-shadows carry contrast on their own. */
+    /* Borderless translucent sheet — panels read as annotations on the canvas,
+       not pasted-on cards. No backdrop-filter: MASTER.md restricts blur to
+       sticky chrome, and re-blurring in-flow panels over the animating WebGL
+       canvas every frame was the biggest steady-state GPU cost. Contrast comes
+       from the raised fill + text-shadow. */
     background: rgba(10, 10, 10, 0.62);
-    border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
   }
   .light .text-backdrop {
     /* Translucent paper card — the engine ghosts through, readers fill in the blanks */
     background: rgba(255, 255, 255, 0.82);
-    border: 1px solid rgba(161, 98, 7, 0.25);
   }
 
   .ink-panel {
