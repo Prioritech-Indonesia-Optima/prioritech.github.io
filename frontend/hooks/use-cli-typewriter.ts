@@ -25,7 +25,7 @@ export function useCliTypewriter(
   const [currentCommandIndex, setCurrentCommandIndex] = useState(0)
   const [currentText, setCurrentText] = useState("")
   const [isTyping, setIsTyping] = useState(true)
-  const timeoutRef = useRef<NodeJS.Timeout>()
+  const timeoutRef = useRef<NodeJS.Timeout | undefined>(undefined)
 
   const advanceToNext = useCallback(() => {
     if (currentCommandIndex < commands.length - 1) {

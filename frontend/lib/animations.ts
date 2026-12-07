@@ -5,7 +5,7 @@
  * and CSS transforms. GPU-accelerated and performant.
  */
 
-import { useEffect, useRef, useState, useCallback, RefObject } from 'react'
+import { useEffect, useRef, useState, RefObject } from 'react'
 
 /**
  * Hook to detect when an element is in viewport.
@@ -14,7 +14,7 @@ import { useEffect, useRef, useState, useCallback, RefObject } from 'react'
  * @param options - Intersection Observer options
  * @returns [ref, isInView] - Ref to attach to element and visibility state
  */
-export function useInView(options?: IntersectionObserverInit): [RefObject<HTMLDivElement>, boolean] {
+export function useInView(options?: IntersectionObserverInit): [RefObject<HTMLDivElement | null>, boolean] {
   const ref = useRef<HTMLDivElement>(null)
   const [isInView, setIsInView] = useState(false)
 
@@ -193,7 +193,7 @@ export function useMagneticHover<T extends HTMLElement = HTMLDivElement>(
   strength: number = 0.3,
   radius: number = 120
 ): {
-  ref: RefObject<T>
+  ref: RefObject<T | null>
   style: React.CSSProperties
 } {
   const ref = useRef<T>(null)
