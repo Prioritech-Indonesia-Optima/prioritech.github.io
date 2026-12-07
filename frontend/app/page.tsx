@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Navbar } from "@/components/common/Navbar"
 import { PageScene } from "@/components/three/PageScene"
 import { SectionIndicator, ScrollProgress, useScrollProgress } from "@/components/three/ScrollScene"
+import { useStageScroll } from "@/lib/animations"
 
 const Footer = lazy(() => import("@/components/common/Footer").then((m) => ({ default: m.Footer })))
 
@@ -34,6 +35,7 @@ const PROCESS = [
 
 export default function HomePage() {
   const [containerRef, barRef, activeSection] = useScrollProgress()
+  useStageScroll()
 
   return (
     <div ref={containerRef} className="relative">
