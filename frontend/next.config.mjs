@@ -23,46 +23,11 @@ const nextConfig = {
   },
   // Disable source maps in production
   productionBrowserSourceMaps: false,
-  // Webpack configuration for better code splitting
-  webpack: (config, { isServer }) => {
-    if (!isServer) {
-      // Optimize chunk splitting for better caching
-      config.optimization = {
-        ...config.optimization,
-        splitChunks: {
-          chunks: 'all',
-          cacheGroups: {
-            default: false,
-            vendors: false,
-            // Vendor chunk for large libraries (increased max size)
-            vendor: {
-              name: 'vendor',
-              chunks: 'all',
-              test: /node_modules/,
-              priority: 20,
-              maxSize: 244000, // 244KB max chunk
-            },
-            // Separate chunk for framer-motion
-            framerMotion: {
-              name: 'framer-motion',
-              test: /[\\/]node_modules[\\/]framer-motion[\\/]/,
-              chunks: 'all',
-              priority: 30,
-            },
-            // Common chunk for shared code
-            common: {
-              name: 'common',
-              minChunks: 2,
-              chunks: 'all',
-              priority: 10,
-              reuseExistingChunk: true,
-            },
-          },
-        },
-      };
-    }
-    return config;
-  },
+  // NOTE: a custom splitChunks `vendor` cacheGroup with chunks:'all' used to
+  // live here. It collapsed every node_modules dependency into shared vendor
+  // chunks attached to ALL page entries (~1.5 MB on every route, even
+  // /_not-found), destroying per-route code splitting. Next.js' default
+  // splitting is used instead — do not reintroduce a global vendor group.
 }
 
 export default nextConfig

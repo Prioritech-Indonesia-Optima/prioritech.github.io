@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Image from "next/image"
 
 interface SplashScreenProps {
   onComplete: () => void
@@ -28,11 +27,12 @@ interface SplashScreenProps {
  * @param show - Whether to display the splash screen
  */
 export function SplashScreen({ onComplete, show }: SplashScreenProps) {
-  const [isLight, setIsLight] = useState(false)
-
-  useEffect(() => {
-    setIsLight(document.documentElement.classList.contains("light"))
-  }, [])
+  // Only rendered client-side (after the wrapper's effect), so reading the
+  // class list directly is safe and avoids the wrong-logo flash a
+  // mount-time effect caused.
+  const [isLight] = useState(
+    () => typeof document !== "undefined" && document.documentElement.classList.contains("light")
+  )
 
   useEffect(() => {
     if (show) {
@@ -46,7 +46,21 @@ export function SplashScreen({ onComplete, show }: SplashScreenProps) {
 
   if (!show) return null
 
-  const logoSrc = isLight ? "/prioritech-logo-navbar-dark.webp" : "/prioritech-logo-navbar.webp"
+  // Stacked lockup for the centered brand moment: Asset 15 (light text on
+  // near-black) / Asset 20-black (ink text on paper). Both ~square.
+  const logo = isLight
+    ? {
+        src: "/prioritech-logo-splash-light.webp",
+        srcSet: "/prioritech-logo-splash-light-450w.webp 450w, /prioritech-logo-splash-light-900w.webp 900w, /prioritech-logo-splash-light.webp 1481w",
+        width: 909,
+        height: 1083,
+      }
+    : {
+        src: "/prioritech-logo-splash.webp",
+        srcSet: "/prioritech-logo-splash-450w.webp 450w, /prioritech-logo-splash-900w.webp 900w, /prioritech-logo-splash.webp 1481w",
+        width: 970,
+        height: 1070,
+      }
 
   return (
     <div className="splash-screen-container">
@@ -61,14 +75,13 @@ export function SplashScreen({ onComplete, show }: SplashScreenProps) {
       {/* Logo container */}
       <div className="splash-content">
         <div className="splash-logo-wrapper">
-          <Image
-            src={logoSrc}
-            alt="Prioritech Logo"
-            width={600}
-            height={300}
-            sizes="(max-width: 360px) 80vw, (max-width: 640px) 70vw, (max-width: 1024px) 50vw, 600px"
+          <img
+            {...logo}
+            alt="Prioritech Indonesia Optima — Progress. Precision. Prioritech."
+            sizes="(max-width: 360px) 70vw, (max-width: 640px) 60vw, (max-width: 1024px) 45vw, 420px"
             className="splash-logo"
-            priority
+            fetchPriority="high"
+            decoding="async"
           />
         </div>
       </div>
@@ -123,7 +136,7 @@ export function SplashScreen({ onComplete, show }: SplashScreenProps) {
         .splash-logo-wrapper {
           position: relative;
           width: 100%;
-          max-width: 600px;
+          max-width: 420px;
           display: flex;
           justify-content: center;
           opacity: 0;
@@ -132,10 +145,12 @@ export function SplashScreen({ onComplete, show }: SplashScreenProps) {
           will-change: opacity, transform;
         }
 
-        /* Fluid logo sizing — never overflows, scales smoothly across viewports */
+        /* Fluid logo sizing — stacked lockup scales on width AND height so it
+           never overflows short/landscape viewports */
         .splash-logo {
-          width: clamp(220px, 70vw, 600px);
+          width: clamp(200px, 60vw, 420px);
           max-width: 100%;
+          max-height: 62vh;
           height: auto;
           filter: drop-shadow(0 0 20px rgba(218, 165, 32, 0.3));
         }
@@ -143,7 +158,8 @@ export function SplashScreen({ onComplete, show }: SplashScreenProps) {
         /* Slightly tighter on landscape phones so logo fits above keyboard area */
         @media (orientation: landscape) and (max-height: 500px) {
           .splash-logo {
-            width: clamp(180px, 38vh, 360px);
+            width: clamp(160px, 34vh, 320px);
+            max-height: 70vh;
           }
         }
         

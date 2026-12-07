@@ -38,7 +38,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/prioritech-favicon.png', sizes: 'any' },
+      { url: '/prioritech-favicon-32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/prioritech-favicon-180.png', sizes: '180x180', type: 'image/png' },
     ],
   },
   other: {
