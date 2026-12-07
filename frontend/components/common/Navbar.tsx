@@ -6,20 +6,15 @@ import { usePathname } from "next/navigation"
 import { Menu, X, ArrowUpRight } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useTheme, ThemeToggle } from "./ThemeProvider"
+import { useScrolled, useScrollProgress } from "@/lib/animations"
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
+  const isScrolled = useScrolled(50)
+  const scrollProgress = useScrollProgress()
   const pathname = usePathname()
   const mobileMenuRef = useRef<HTMLDivElement>(null)
   const { theme } = useTheme()
-
-  useEffect(() => {
-    const handle = () => setIsScrolled(window.scrollY > 50)
-    window.addEventListener("scroll", handle, { passive: true })
-    handle()
-    return () => window.removeEventListener("scroll", handle)
-  }, [])
 
   useEffect(() => {
     setMobileMenuOpen(false)
@@ -70,8 +65,27 @@ export function Navbar() {
   ]
 
   const isActive = (href: string) => pathname.startsWith(href)
-  const logoSrc = theme === "dark" ? "/prioritech-logo-navbar.webp" : "/prioritech-logo-navbar-dark.webp"
 
+  // Theme-aware navbar logo. Designer assets (logos/new): Asset 10 = light-text
+  // horizontal lockup for dark surfaces, Asset 19 = ink-text twin for paper.
+  // Both share the 1481x504 native box, so themes swap without layout shift.
+  // Plain <img> (not next/image): next/image strips custom srcSet in this
+  // setup, and static export serves pre-generated variants as-is. Rendered at
+  // ~106-129px wide, so the 450w variant covers every DPR.
+  const logo = theme === "dark"
+    ? {
+        src: "/prioritech-logo-navbar.webp",
+        srcSet: "/prioritech-logo-navbar-450w.webp 450w, /prioritech-logo-navbar-900w.webp 900w, /prioritech-logo-navbar.webp 1481w",
+        width: 1481,
+        height: 504,
+      }
+    : {
+        src: "/prioritech-logo-navbar-dark.webp",
+        srcSet: "/prioritech-logo-navbar-dark-450w.webp 450w, /prioritech-logo-navbar-dark-900w.webp 900w, /prioritech-logo-navbar-dark.webp 1481w",
+        width: 1481,
+        height: 504,
+      }
+  const logoSizes = "(min-width: 768px) 130px, 108px"
   return (
     <>
       <header
@@ -81,12 +95,15 @@ export function Navbar() {
             : "bg-transparent border-b border-transparent"
         }`}
       >
-        <div className="flex items-center justify-between px-6 sm:px-12 lg:px-20 h-16">
-          <Link href="/" className="flex items-center" aria-label="Prioritech — home">
+        <div className="flex items-center justify-between gap-4 px-6 sm:px-12 lg:px-20 h-16">
+          <Link href="/" className="flex items-center shrink-0" aria-label="Prioritech — home">
             <img
-              src={logoSrc}
+              {...logo}
+              sizes={logoSizes}
               alt="Prioritech Indonesia Optima"
-              className="h-9 md:h-11"
+              className="h-9 w-auto md:h-11 logo-breathe"
+              fetchPriority="high"
+              decoding="async"
             />
           </Link>
 
@@ -129,6 +146,13 @@ export function Navbar() {
             </button>
           </div>
         </div>
+
+        {/* Gold scroll-progress hairline — scroll-driven, GPU-friendly scaleX */}
+        <div
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 right-0 h-px bg-accent origin-left"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
       </header>
 
       <AnimatePresence>
@@ -145,15 +169,24 @@ export function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
-            <div className="flex items-center justify-between px-6 h-16">
-              <img src={logoSrc} alt="Prioritech" className="h-8" />
-              <button
-                className="text-foreground/70 p-2"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close navigation menu"
-              >
-                <X className="w-5 h-5" />
-              </button>
+            <div className="flex items-center justify-between gap-4 px-6 sm:px-12 lg:px-20 h-16">
+              <img
+                {...logo}
+                sizes={logoSizes}
+                alt="Prioritech"
+                className="h-8 w-auto"
+                decoding="async"
+              />
+              <div className="flex items-center gap-2">
+                <ThemeToggle />
+                <button
+                  className="text-foreground/70 p-2"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close navigation menu"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
             <nav

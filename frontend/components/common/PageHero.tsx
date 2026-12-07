@@ -108,7 +108,7 @@ export function PageHero({
       {renderBackground()}
 
       <motion.div
-        className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+        className="relative z-10 max-w-4xl mx-auto px-6 sm:px-12 lg:px-20 text-center"
         initial="hidden"
         animate="visible"
         variants={revealContainer(0.1, 0.12)}
