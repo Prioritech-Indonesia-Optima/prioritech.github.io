@@ -483,7 +483,7 @@ export class AssemblyScene {
     }
   }
 
-  private updateFocus(dt: number): void {
+  private updateFocus(): void {
     const wanted = this.getChapter(this.scrollProgress).chapter.focus ? 1 : 0
     this.focusStrength = lerp(this.focusStrength, wanted, 0.04)
     this.focusPos.lerp(this.focusTarget, 0.04)
@@ -655,7 +655,7 @@ export class AssemblyScene {
     this.clean = this.cleanTarget
     this.updateParts(0)
     this.flow.update(0, this.run, this.explode, this.time, this.anchorShift)
-    this.updateFocus(0)
+    this.updateFocus()
     this.updateLabels()
     this.updateNodes()
     this.updatePulses(0)
@@ -687,7 +687,7 @@ export class AssemblyScene {
 
     this.updateParts(dt)
     this.flow.update(0, this.run, this.explode, this.time, this.anchorShift)
-    this.updateFocus(dt)
+    this.updateFocus()
     this.updateLabels()
     this.updateLiveText(dt)
 
