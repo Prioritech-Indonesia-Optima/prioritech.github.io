@@ -8,16 +8,13 @@
 export function ResourceHints() {
   return (
     <>
-      {/* Preconnect to Vercel Analytics */}
-      <link rel="preconnect" href="https://vitals.vercel-insights.com" />
-      <link rel="dns-prefetch" href="https://vitals.vercel-insights.com" />
-      
-      {/* Preload critical logo for splash screen */}
+      {/* Preload the splash screen logo — the only image the first paint needs.
+          (Previously preloaded /logos/new/Asset 10.png, which nothing uses.) */}
       <link
         rel="preload"
-        href="/logos/new/Asset%2010.png"
+        href="/prioritech-logo-navbar.webp"
         as="image"
-        type="image/png"
+        type="image/webp"
       />
     </>
   )

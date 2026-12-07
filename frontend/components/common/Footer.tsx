@@ -45,7 +45,12 @@ export function Footer() {
 
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+              })
+            }
             className="group inline-flex items-center gap-2 text-muted-foreground hover:text-accent text-xs font-mono transition-colors"
             aria-label="Scroll to top"
           >

@@ -15,10 +15,19 @@ export function Navbar() {
   const { theme } = useTheme()
 
   useEffect(() => {
-    const handle = () => setIsScrolled(window.scrollY > 50)
+    // rAF-gated: the scroll handler only flips a boolean, but scheduling it
+    // avoids firing setState attempts on every single scroll event.
+    let raf = 0
+    const handle = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => setIsScrolled(window.scrollY > 50))
+    }
     window.addEventListener("scroll", handle, { passive: true })
     handle()
-    return () => window.removeEventListener("scroll", handle)
+    return () => {
+      window.removeEventListener("scroll", handle)
+      cancelAnimationFrame(raf)
+    }
   }, [])
 
   useEffect(() => {
@@ -86,7 +95,10 @@ export function Navbar() {
             <img
               src={logoSrc}
               alt="Prioritech Indonesia Optima"
-              className="h-9 md:h-11"
+              width={106}
+              height={36}
+              fetchPriority="high"
+              className="h-9 md:h-11 w-auto"
             />
           </Link>
 
@@ -146,7 +158,7 @@ export function Navbar() {
             transition={{ duration: 0.2 }}
           >
             <div className="flex items-center justify-between px-6 h-16">
-              <img src={logoSrc} alt="Prioritech" className="h-8" />
+              <img src={logoSrc} alt="Prioritech" width={94} height={32} className="h-8 w-auto" />
               <button
                 className="text-foreground/70 p-2"
                 onClick={() => setMobileMenuOpen(false)}

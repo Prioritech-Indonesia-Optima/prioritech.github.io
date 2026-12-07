@@ -126,7 +126,7 @@ export class AssemblyScene {
   private smallScreen: boolean
   private onProgress?: (p: number) => void
 
-  private pointer = { x: 0, y: 0, strength: 0, target: 0 }
+  private pointer = { x: 0, y: 0, strength: 0, target: 0, idleAt: -10 }
   private ripples: Ripple[] = []
 
   private scratchPos = new THREE.Vector3()
@@ -414,6 +414,7 @@ export class AssemblyScene {
     this.pointer.x = (e.clientX / window.innerWidth) * 2 - 1
     this.pointer.y = -(e.clientY / window.innerHeight) * 2 + 1
     this.pointer.target = 1
+    this.pointer.idleAt = this.time
   }
 
   private onPointerDown = (e: PointerEvent): void => {
@@ -679,6 +680,9 @@ export class AssemblyScene {
     this.frame++
 
     this.scrollProgress = lerp(this.scrollProgress, this.targetScroll, 0.035)
+    // Decay the pointer parallax when the mouse goes idle, otherwise the
+    // camera offset stays permanently applied after the first move.
+    if (this.time - this.pointer.idleAt > 2.5) this.pointer.target = 0
     this.pointer.strength = lerp(this.pointer.strength, this.pointer.target, 0.03)
 
     this.updateParts(dt)
@@ -728,5 +732,8 @@ export class AssemblyScene {
     this.engine.interiorLeaderMaterial.dispose()
     this.glow.dispose()
     this.renderer.dispose()
+    // Free the GPU context immediately instead of waiting for GC — otherwise
+    // client-side navigation can leave stale WebGL contexts behind.
+    this.renderer.forceContextLoss()
   }
 }
